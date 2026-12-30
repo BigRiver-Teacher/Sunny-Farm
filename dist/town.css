@@ -87,3 +87,39 @@
 /* Clinic offers health care and paid regional protection from one panel. */
 .town-clinic-tabs,.town-guard-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px}.town-clinic-tabs{margin-bottom:5px}.town-clinic-tabs button,.town-guard-actions button{min-width:0;padding:5px 3px;font-size:11px;border:1px solid #baa579;color:#6b5735;background:#f8ebbd;white-space:nowrap}.town-clinic-tabs button.active{background:#d6e7a7;color:#426638;border-color:#8da95b}.town-guard-actions button:not(:disabled){background:linear-gradient(#fff2c5,#e7cb83)}.town-guard-list{display:grid;gap:5px}.town-guard-card{display:flex;gap:6px;align-items:center;padding:6px;background:#f8edc7;border:1px solid #c9b47c;border-radius:7px}.town-guard-icon{font-size:26px;width:33px;text-align:center;flex-shrink:0}.town-guard-card>div{flex:1;min-width:0}.town-guard-card header{display:flex;justify-content:space-between;gap:3px;align-items:center}.town-guard-card b{font-size:13px;color:#526541}.town-guard-card p,.town-guard-card small,.town-guard-note{font-size:11px;margin:3px 0;line-height:1.25;color:#786844}.town-guard-card small.running{color:#427238;font-weight:bold}
 @media(max-width:850px) and (orientation:landscape){.town-clinic-tabs button,.town-guard-actions button{font-size:9px;min-height:23px;padding:3px 1px}.town-clinic-tabs{margin-bottom:3px}.town-guard-card{padding:4px}.town-guard-icon{font-size:18px;width:24px}.town-guard-card b{font-size:10px}.town-guard-card small,.town-guard-card p,.town-guard-note{font-size:9px}}
+
+/* V1.4 stable categorized warehouse and live valuation. */
+.town-stock-list{grid-template-columns:1fr 1.38fr 1.2fr 1fr .78fr;gap:5px;align-items:stretch}
+.town-stock-group{min-width:0;padding:4px;border:1px solid #c4b783;border-radius:6px;background:#ead9a85c;display:grid;grid-template-rows:auto 1fr;gap:4px}
+.stock-group-head{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#5d6942;white-space:nowrap}
+.stock-group-head i{display:block;width:7px;height:7px;border-radius:100%;background:#88a260;flex:none}
+.stock-group-food .stock-group-head i{background:#c19a47}.stock-group-textile .stock-group-head i{background:#7a9bba}.stock-group-garden .stock-group-head i{background:#9eb762}.stock-group-capture .stock-group-head i{background:#a87e79}
+.stock-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;align-content:start}
+.stock-group-food .stock-group-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.town-stock-group .town-stock-item{min-height:32px}.town-stock-group .town-stock-item small{font-size:10px}.town-stock-group .town-stock-item b{font-size:12px}
+.town-stock-estimates{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.stock-estimate{display:flex;align-items:baseline;gap:4px;padding:3px 7px;background:#f9edc5;border:1px solid #cfb885;border-radius:6px;font-size:10px;line-height:1.1;white-space:nowrap}.stock-estimate em{font-style:normal;color:#8b7142}.stock-estimate b{font-size:13px;color:#527535}.stock-estimate .estimate-load{font-size:9px;color:#827548}
+@media(max-width:1050px) and (orientation:landscape){.town-stock-list{gap:3px}.town-stock-group{padding:3px;gap:3px;border-radius:5px}.stock-group-head{font-size:9px;gap:3px}.stock-group-head i{width:5px;height:5px}.stock-group-grid{gap:2px}.town-stock-group .town-stock-item{padding:2px;min-height:19px;gap:2px}.town-stock-group .town-stock-item img{width:16px;height:16px}.town-stock-group .town-stock-item small{font-size:8px}.town-stock-group .town-stock-item b{font-size:9px}.town-stock-estimates{gap:3px;flex-wrap:nowrap}.stock-estimate{font-size:8px;padding:2px 3px;gap:3px}.stock-estimate b{font-size:10px}.stock-estimate .estimate-load{font-size:8px}.town-inventory-head>small{display:none}}
+@media(max-width:650px) and (orientation:portrait){.town-stock-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.stock-group-food{grid-column:1/-1}.stock-group-food .stock-group-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.town-inventory-head{flex-wrap:wrap}.town-stock-estimates{order:3;width:100%;flex-basis:100%}.town-stock-meter{width:12%}.stock-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Town milestone completion, attached to the completed physical plot. */
+.town-map .town-built-celebrate img{animation:townBuildingRise 1.12s cubic-bezier(.2,.82,.28,1.1) both;transform-origin:center bottom}
+.town-map .town-built-celebrate:after{content:"✦";position:absolute;top:12%;left:50%;color:#ffe896;font-size:34px;text-shadow:0 0 6px #ab7d36;animation:townBuildingSpark 1.65s ease-out 2;pointer-events:none;z-index:17}
+@keyframes townBuildingRise{0%{transform:translateY(18px) scale(.48);opacity:.1;filter:brightness(1.7)}65%{transform:translateY(-3px) scale(1.1);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes townBuildingSpark{0%{transform:translate(-50%,15px) scale(.35);opacity:0}24%{opacity:1}100%{transform:translate(-50%,-30px) scale(1.5);opacity:0}}
+.town-construction-celebration{position:absolute;z-index:22;top:6%;left:50%;transform:translateX(-50%);max-width:86%;width:max-content;display:flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #dec88a;border-radius:10px;background:linear-gradient(120deg,#fff6d8,#e9d19a);color:#48623e;box-shadow:0 5px 14px #354b32aa;pointer-events:none;animation:townCelebrateIn .45s ease-out both}
+.town-construction-celebration strong,.town-construction-celebration small{display:block;line-height:1.3}.town-construction-celebration strong{font-size:15px}.town-construction-celebration small{font-size:11px;color:#705a37}.construction-medal{font-size:25px;color:#a98034;background:#ffeeb3;border:1px solid #d0ab59;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;flex:none}
+@keyframes townCelebrateIn{from{transform:translate(-50%,-12px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@media(max-width:850px){.town-construction-celebration{padding:4px 7px;gap:5px}.town-construction-celebration strong{font-size:11px}.town-construction-celebration small{font-size:8px}.construction-medal{width:24px;height:24px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.town-map .town-built-celebrate img,.town-map .town-built-celebrate:after,.town-construction-celebration{animation:none}}
+/* Unbuilt plots: authentic wasteland and the exact engine construction cost. */
+.town-plot[data-stage="empty"] img{width:86%;height:auto;opacity:.96}
+.town-plot[data-stage="empty"] .town-plot-tag{background:linear-gradient(#f9eac2,#dcc28a);border-color:#9e8350;color:#594b2d}
+.town-plot[data-stage="empty"] .town-plot-tag small{color:#72521e;font-weight:800;font-variant-numeric:tabular-nums}
+.town-plot[data-stage="empty"][data-locked="true"] .town-plot-tag{background:linear-gradient(#e4dec1,#b9b99a);border-color:#8d9271}
+.town-plot[data-stage="empty"][data-locked="true"] .town-plot-tag b:before{content:"🔒 ";font-size:.78em}
+@media(max-width:850px){.town-plot[data-stage="empty"] img{width:83%}.town-plot[data-stage="empty"] .town-plot-tag{gap:2px;font-size:clamp(7px,1.08vw,11px)}.town-plot[data-stage="empty"] .town-plot-tag small{font-size:clamp(7px,.95vw,10px)}}
+
+/* Adjacent eastern lots are vertically close; place bridge's price to the side. */
+.town-plot[data-stage="empty"] .town-plot-tag{max-width:none;width:max-content}
+.town-map .town-plot[data-town-id="bridge"][data-stage="empty"]{z-index:10}
+.town-plot[data-town-id="bridge"][data-stage="empty"] .town-plot-tag{transform:translate(58%,-120%);position:relative}
+@media(max-width:850px){.town-plot[data-town-id="bridge"][data-stage="empty"] .town-plot-tag{transform:translate(38%,-100%)}}

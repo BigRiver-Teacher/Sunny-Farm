@@ -64,3 +64,7 @@
 .farm-world .fw-level:is(:hover,:active,:focus,:focus-visible){transform:translate(-50%,-50%);background:none;box-shadow:none;border:0;outline:none;transition:none}
 .farm-world .fw-level:focus-visible .fw-marker{outline:3px solid #fffcce;outline-offset:4px}
 .farm-world .fw-level{border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:none}
+
+.farm-world .fw-region.fw-region-wasteland{flex-wrap:wrap;justify-content:center;max-width:175px;gap:3px 6px;background:linear-gradient(100deg,#e9dfba,#c8c7a0);border-color:#8b9069}
+.farm-world .fw-region-wasteland em{flex-basis:100%;display:block;text-align:center;font-style:normal;line-height:1.1;font-size:10px;color:#716543}
+@media(max-width:850px){.farm-world .fw-region-wasteland em{font-size:9px}}

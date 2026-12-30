@@ -1,0 +1,31 @@
+/* V1.4 seasonal notice board (local game modal). */
+.farm-prog{display:grid;gap:10px;color:#46573a;min-width:0;text-align:left}
+.fp-season{display:flex;align-items:center;gap:14px;padding:12px 14px;background:linear-gradient(130deg,#dce6ba,#f7ecc4);border:1px solid #b6c58c;border-radius:12px;color:#32543b}
+.fp-season-1{background:linear-gradient(130deg,#cce7c6,#f9edba);border-color:#9fbc90}
+.fp-season-2{background:linear-gradient(130deg,#f3d69b,#f9ebc4);border-color:#d5ae73}
+.fp-season-3{background:linear-gradient(130deg,#d6e9e7,#f1eddd);border-color:#9ebfc2}
+.fp-season-icon{display:grid;place-items:center;width:52px;height:52px;flex:none;font-size:34px;background:#fff9df99;border:1px solid #fff9df;border-radius:50%;box-shadow:inset 0 1px 3px #fff8}
+.fp-season small{font-weight:800;letter-spacing:.1em;color:#687b58;font-size:11px}
+.fp-season h2{font-size:19px;line-height:1.25;margin:2px 0;color:#365d43}
+.fp-season p{font-size:12px;margin:4px 0 0;color:#55704e}
+.fp-note{font-size:12px;line-height:1.4;color:#726c54;margin:0}
+.fp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fp-card{min-width:0;display:grid;gap:7px;padding:10px;border-radius:10px;background:#fffdf1;border:1px solid #c9bd94;box-shadow:0 2px 7px #9c88531a}
+.fp-head{display:flex;align-items:center;gap:7px;min-width:0}
+.fp-head>div{min-width:0;flex:1}.fp-head small{color:#627850;font-weight:700;display:block;font-size:10px;white-space:nowrap}
+.fp-head h3{margin:2px 0 0;font-size:16px;color:#355940;overflow-wrap:anywhere}
+.fp-head>b{border-radius:6px;background:#e6e9cb;font-size:11px;color:#506545;padding:4px 5px;white-space:nowrap}
+.fp-icon{font-size:24px;flex:none}
+.fp-card blockquote{min-width:0;margin:0;border-radius:8px;padding:8px 9px;background:#f3eedc;border:1px solid #e5d7b8}
+.fp-card blockquote strong{font-size:12px;color:#91683e}.fp-card blockquote p{font-size:12px;line-height:1.45;margin:3px 0 0;overflow-wrap:anywhere;color:#51563e}
+.fp-task{display:flex;justify-content:space-between;gap:5px;align-items:baseline}.fp-task strong{font-size:12px;line-height:1.35;color:#425c44}.fp-task span{flex:none;font-size:12px;font-weight:800;color:#305d41;font-variant-numeric:tabular-nums}
+.fp-card progress{width:100%;height:8px;accent-color:#6d9a55}
+.fp-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:11px;color:#7c6a42}.fp-foot b{color:#775b27}
+.fp-claim{border:1px solid #819b66!important;background:linear-gradient(#e6edc2,#cbdca0)!important;color:#335b3e!important;font-size:12px!important;min-height:34px;padding:5px 9px!important;font-weight:800}
+.fp-claim:disabled{opacity:.56;cursor:default}
+.fp-counter{font-size:11px;color:#677950;padding:5px 8px;background:#e9ebd5;border-radius:6px;text-align:center}
+.fp-feedback{font-size:12px;color:#346648;font-weight:700;line-height:1.35;min-height:1.35em;overflow-wrap:anywhere}
+@media(max-width:520px) and (orientation:portrait){.fp-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:460px) and (orientation:landscape){.farm-prog{gap:4px}.fp-season{padding:5px 10px;gap:8px}.fp-season-icon{width:32px;height:32px;font-size:22px}.fp-season h2{font-size:15px;margin:0}.fp-season p{font-size:10px;margin:0}.fp-season small{font-size:9px}.fp-note{font-size:10px}.fp-card{padding:6px;gap:3px}.fp-head h3{font-size:12px;margin:0}.fp-head small{font-size:9px}.fp-head>b{font-size:9px;padding:2px 4px}.fp-icon{font-size:18px}.fp-card blockquote{padding:4px 5px}.fp-card blockquote strong,.fp-card blockquote p{font-size:10px}.fp-task strong,.fp-task span{font-size:10px}.fp-card progress{height:5px}.fp-claim{font-size:10px!important;min-height:25px;padding:2px 5px!important}.fp-foot,.fp-counter,.fp-feedback{font-size:10px}.fp-counter{padding:2px 5px}}
+
+#modal:has(.farm-prog){width:min(680px,96vw);max-height:94dvh;background:linear-gradient(145deg,#fff9df,#eaddb8);border:2px solid #c4af7d}

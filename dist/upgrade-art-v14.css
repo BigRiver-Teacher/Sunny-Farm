@@ -1,0 +1,12 @@
+/* Upgrade illustrations maintain existing hit areas and layout. */
+.well-art[data-upgrade-art-key],.warehouse-art[data-upgrade-art-key],#truck img[data-upgrade-art-key]{user-select:none;-webkit-user-drag:none;image-rendering:auto}
+.town-upgrade-warehouse-art{display:block;width:31px;height:27px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 1px #62533966);pointer-events:none}
+@media(max-width:850px) and (orientation:landscape){
+ .warehouse .warehouse-art[data-upgrade-art-key]{display:block;position:static;width:24px;height:20px;max-width:none;object-fit:contain;flex:none}
+ .warehouse .panel-title{gap:2px}
+ .town-upgrade-warehouse-art{width:21px;height:19px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ .warehouse .warehouse-art[data-upgrade-art-key]{display:block;position:static;width:36px;height:31px;max-width:none;object-fit:contain;flex:none}
+ .town-upgrade-warehouse-art{width:27px;height:24px}
+}

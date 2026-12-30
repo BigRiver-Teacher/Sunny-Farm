@@ -1,0 +1,2 @@
+# Preserve exact bytes of the versioned game payload across operating systems.
+dist/** -text

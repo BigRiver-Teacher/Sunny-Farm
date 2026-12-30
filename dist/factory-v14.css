@@ -1,0 +1,25 @@
+/* V1.4 workshop plots and completed construction/upgrade feedback. */
+.factory-card[data-level="0"] .factory-icon{opacity:1;filter:drop-shadow(0 2px 1px #66532c35)}
+.factory-card[data-level="0"] .factory-progress{visibility:hidden}
+.factory-card[data-level="0"] .factory-badge{background:linear-gradient(#f5e4bd,#d1b887);color:#5e542e;border-color:#a38656}
+.factory-card[data-level="0"] .factory-controls{background:linear-gradient(#f4e4bded,#dac28be8);border-color:#9c8559}
+.factory-card[data-level="0"] .factory-buttons button{color:#66461e;white-space:nowrap}
+.factory-card[data-level="0"] .factory-buttons button:disabled{opacity:.74;color:#735b39}
+.factory-card[data-level="0"] .factory-title b{color:#5b4728}
+.factory-card[data-level="0"] .recipe{opacity:.76}
+.factory-card .factory-icon img{transform-origin:50% 88%;will-change:auto}
+.factory-card.workshop-building .factory-icon img{animation:workshop-emerge .76s cubic-bezier(.22,.8,.33,1.1) both}
+.factory-card.workshop-upgrading .factory-icon img{animation:workshop-emerge .65s cubic-bezier(.22,.8,.33,1.1) both}
+.factory-object .workshop-celebrate{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:visible;isolation:isolate}
+.workshop-celebrate .workshop-flare{position:absolute;left:13%;right:13%;bottom:7%;height:26%;border-radius:50%;background:radial-gradient(ellipse,#feefb6 0%,#efc45f91 44%,#ffdb7b00 76%);animation:workshop-flare .78s ease-out both}
+.workshop-celebrate i{position:absolute;left:50%;bottom:18%;width:8px;height:8px;border-radius:50%;background:#f6e5a9;box-shadow:0 0 5px #fff7d6;animation:workshop-particle .78s ease-out both;animation-delay:calc(var(--j) * 25ms)}
+.workshop-celebrate i:nth-of-type(2n){background:#e5c58a;width:6px;height:6px}
+.workshop-celebrate i:nth-of-type(3n){border-radius:1px;background:#fff4bd;transform:rotate(45deg)}
+.workshop-celebrate .workshop-label{position:absolute;left:50%;top:12%;transform:translate(-50%,0);z-index:10;padding:4px 8px;background:#306744f5;color:#fff5cc;border:1px solid #e4c470;border-radius:8px;box-shadow:0 2px 4px #51603655;font-weight:800;font-size:11px;white-space:nowrap;animation:workshop-label 1.15s both}
+@keyframes workshop-emerge{0%{transform:translateY(7%) scale(.72);opacity:.4;filter:brightness(1.25)}45%{transform:translateY(-6%) scale(1.08);opacity:1;filter:brightness(1.18)}72%{transform:translateY(0) scale(.985);filter:brightness(1.06)}100%{transform:none;opacity:1;filter:none}}
+@keyframes workshop-flare{0%{opacity:0;transform:scale(.5)}24%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+@keyframes workshop-particle{0%{opacity:1;transform:translate(0,0) scale(.7)}70%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@keyframes workshop-label{0%{opacity:0;transform:translate(-50%,8px) scale(.86)}20%,74%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-9px)}}
+@media(max-width:850px) and (orientation:landscape){.workshop-celebrate .workshop-label{font-size:8px;padding:2px 4px;top:0}.workshop-celebrate i{width:4px;height:4px}}
+@media(max-width:620px) and (orientation:portrait){.workshop-celebrate .workshop-label{font-size:8px;padding:2px 3px;top:0}.factory-card[data-level="0"] .factory-buttons button{min-height:22px}}
+@media(prefers-reduced-motion:reduce){.factory-card.workshop-building .factory-icon img,.factory-card.workshop-upgrading .factory-icon img,.workshop-celebrate .workshop-flare,.workshop-celebrate i{animation:none}.workshop-celebrate i,.workshop-celebrate .workshop-flare{display:none}.workshop-celebrate .workshop-label{animation:none}}

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -11,18 +11,18 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("晴野物语 V1.3")]
+[assembly: AssemblyTitle("晴野物语 V1.4")]
 [assembly: AssemblyProduct("晴野物语")]
-[assembly: AssemblyDescription("晴野物语 V1.3 Windows 单机版")]
+[assembly: AssemblyDescription("晴野物语 V1.4 Windows 单机版")]
 [assembly: AssemblyCompany("Big River")]
-[assembly: AssemblyVersion("1.3.0.0")]
-[assembly: AssemblyFileVersion("1.3.0.0")]
-[assembly: AssemblyInformationalVersion("V1.3")]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyInformationalVersion("V1.4")]
 
 internal static class SunnyFarm {
  const int Port=8819;
  const string Url="http://127.0.0.1:8819/";
- const string Version="bigriver-farm-v6-20261229-r23";
+ const string Version="bigriver-farm-v6-20261230-v140-release";
  static readonly Dictionary<string,byte[]> Files=new Dictionary<string,byte[]>(StringComparer.Ordinal);
  static TcpListener listener;
  static volatile bool stopping;
@@ -40,7 +40,7 @@ internal static class SunnyFarm {
    listener.Start(24);
    Thread t=new Thread(AcceptLoop);t.IsBackground=true;t.Start();
    if(serverOnly) { Thread.Sleep(Timeout.Infinite); return; }
-   tray=new NotifyIcon(); tray.Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);tray.Text="晴野物语 V1.3 · 正在运行";
+   tray=new NotifyIcon(); tray.Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);tray.Text="晴野物语 V1.4 · 正在运行";
    var menu=new ContextMenuStrip();menu.Items.Add("打开晴野物语",null,delegate { OpenGameSafe(); });
    menu.Items.Add("退出本地游戏服务",null,delegate { tray.Visible=false; Application.ExitThread(); });
    tray.ContextMenuStrip=menu;tray.DoubleClick+=delegate { OpenGameSafe(); };tray.Visible=true;
