@@ -11,7 +11,7 @@
 | 平台 | 文件 | 使用方式 |
 | --- | --- | --- |
 | Windows | SunnyFarm-v1.4-Windows.zip | 解压后双击 EXE。升级前先彻底退出旧版托盘服务。 |
-| Android | SunnyFarm-v1.4-Android.apk | 下载后安装；已有同签名正式版可覆盖更新，请勿先卸载旧版。 |
+| Android | [V1.3 APK（暂保留）](https://github.com/BigRiver-Teacher/Sunny-Farm/releases/tag/v1.3.0) | V1.4 安卓原签名待恢复，暂未提供覆盖升级包；请勿卸载旧版。 |
 | iPad / 网页 | SunnyFarm-v1.4-Web.zip | 解压，通过本地 HTTP 服务或支持本地网页的应用打开 `dist/index.html`；不是 IPA 安装包。 |
 
 升级前建议进入「设置 → 存档与跨设备游玩」导出 JSON 备份。V1.3 用户也可在旧版的存档管理中导出备份，再在新设备导入。导入需确认，旧档自动保留备份。Windows 原有存档目录与本地端口保持不变。
