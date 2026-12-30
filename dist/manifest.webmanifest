@@ -1,0 +1,26 @@
+{
+  "name": "晴野物语",
+  "short_name": "晴野物语",
+  "lang": "zh-CN",
+  "description": "原创2D离线农场经营游戏",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#174b61",
+  "background_color": "#a4be72",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

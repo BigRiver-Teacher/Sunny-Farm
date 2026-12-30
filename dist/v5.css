@@ -1,0 +1,60 @@
+/* V5 management centre and weather visuals. */
+#business{background:linear-gradient(#e4ce8c,#b28b45);color:#4c371b;border-color:#c7a862}
+.goal.weather-badge{font-weight:800;font-variant-numeric:tabular-nums;background:#fff5c9;color:#765415}
+.goal.weather-badge.weather-rain{background:#d1e4eb;color:#32576b;border-color:#8eacba}
+.goal.weather-badge.weather-drought{background:#f4c99b;color:#843b1d;border-color:#d29b62}
+.goal.land-badge{background:#dbecc2;color:#4c6532}
+.farm-layout{grid-template-columns:calc(19% - var(--land-expand,0)*.5%) minmax(0,1fr) calc(19% - var(--land-expand,0)*.5%);transition:grid-template-columns .45s ease}
+.farm-scene.weather-rain:not(.night-scene){background-color:#b1c3cc;background-blend-mode:multiply}
+.farm-scene.weather-drought:not(.night-scene){background-color:#f1d4a2;background-blend-mode:multiply}
+.farm-scene.weather-rain .field::after{content:"";position:absolute;inset:-40px;z-index:6;pointer-events:none;opacity:.5;background:repeating-linear-gradient(120deg,transparent 0 23px,#d3e9fb80 23px 24px,transparent 24px 57px);background-size:70px 90px;animation:farmRain .7s linear infinite}
+@keyframes farmRain{from{background-position:0 -90px}to{background-position:-70px 90px}}
+.farm-scene.weather-drought .field{box-shadow:inset 0 0 40px #b3772140}
+.business-dialog{width:min(850px,95vw);max-height:92dvh;overflow:auto;background:linear-gradient(#fff4d1,#ecd9a4);border-color:#9f8142}
+.business-dialog .modal-inner{padding:12px}
+.business-center{display:flex;flex-direction:column;gap:10px;color:#514625}
+.biz-overview{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#e1eac3;border:1px solid #a4ad73;border-radius:8px;padding:8px 10px;font-size:12px;color:#3a5228}
+.biz-overview strong{font-size:15px}
+.biz-tabs,.biz-zone{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.biz-zone{grid-template-columns:1fr 1fr}
+.biz-tabs button,.biz-zone button{min-width:0;font-size:12px;padding:6px 3px;white-space:nowrap}
+.biz-tabs button.active,.biz-zone button.active{background:linear-gradient(#82af59,#4e8341);color:#fffce5;border-color:#416936}
+.biz-tip{margin:0;padding:7px 9px;border-left:3px solid #a98a4e;background:#fff7df;font-size:12px;line-height:1.5;color:#6b5935}
+.biz-order-grid,.biz-auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:8px}
+.biz-card{background:linear-gradient(#fff9e7,#f4e5be);border:1px solid #c2a56c;border-radius:10px;padding:9px;box-shadow:0 2px 4px #8d6f3822;min-width:0}
+.biz-card.accepted{border:2px solid #78984b;background:linear-gradient(#f8f7d8,#e3edc5)}
+.biz-order-title{display:flex;align-items:center;gap:8px}
+.biz-item-icon{width:36px;height:36px;display:grid;place-items:center;flex-shrink:0;font-size:24px}
+.biz-item-icon img{width:100%;height:100%;object-fit:contain}
+.biz-order-title>div,.biz-market-row>div{flex:1;min-width:0}
+.biz-order-title b,.biz-market-row b,.auto-card b{display:block;font-size:14px}
+.biz-order-title small,.biz-market-row small,.auto-card small{display:block;font-size:11px;color:#80704b;line-height:1.35}
+.biz-order-title strong{color:#885517;white-space:nowrap;font-size:13px}
+.biz-order-meta{display:flex;justify-content:space-between;gap:4px;font-size:11px;padding:7px 0}
+.biz-card>button{width:100%;min-height:32px;padding:5px}
+.biz-market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:5px}
+.biz-market-row{display:flex;align-items:center;gap:6px;border-radius:7px;background:#fff6d7;border:1px solid #d3bb86;padding:5px 7px;font-size:12px}
+.biz-market-row .biz-item-icon{width:29px;height:28px}
+.price-move{font-weight:800;color:#6d7950;font-size:10px;min-width:34px;text-align:right}
+.price-move.down{color:#a94223}.price-move.up{color:#438039}
+.biz-land-art{background:linear-gradient(0deg,#283c1b66,#324f1b00),url("assets/farm-terrain.webp") center 58%/cover;border-radius:9px;min-height:110px;padding:11px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff8dc;text-shadow:0 2px 3px #304018;font-size:16px;font-weight:900}
+.biz-land-art.garden{background-image:linear-gradient(0deg,#253a1b77,#253a1b00),url("assets/garden-terrain.webp")}
+.biz-land-pips{display:flex;gap:4px;margin-top:7px}.biz-land-pips i{width:26px;height:9px;background:#ece7c08a;border:1px solid #f4f1d5;border-radius:3px}.biz-land-pips i.active{background:#b6ef7d}
+.biz-land-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.biz-land-stats div{background:#f8edc7;border:1px solid #c6b47b;border-radius:6px;padding:8px;text-align:center}.biz-land-stats small{display:block;color:#75694c;font-size:11px}.biz-land-stats strong{font-size:18px;color:#4a6938}
+.biz-primary{min-height:36px;background:linear-gradient(#91b765,#4a863e);border-color:#577032;color:#fffae0;box-shadow:0 2px 0 #526b3b}
+.biz-primary:hover:not(:disabled){background:linear-gradient(#b1d486,#69994d)}
+.auto-card{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:6px}
+.biz-auto-icon{display:grid;place-items:center;font-size:31px;width:42px;height:42px;background:#e6d7ad;border-radius:7px}
+.auto-card button{grid-column:1/-1}
+.biz-status{display:inline-block;color:#8d7041;font-size:10px;font-weight:800;background:#e5d6ae;border-radius:9px;padding:2px 6px;margin-top:4px}
+.biz-status.running{background:#d3e8ad;color:#3c6a31}
+.biz-cargo-bonus{padding:6px 8px;background:#e6efbf;border:1px solid #b1c77c;border-radius:6px;color:#48632d;font-size:12px}
+@media(max-width:1100px){.farm-layout{grid-template-columns:calc(20% - var(--land-expand,0)*.5%) minmax(0,1fr) calc(20% - var(--land-expand,0)*.5%)}}
+@media(max-width:850px) and (orientation:landscape){.farm-layout{grid-template-columns:calc(23% - var(--land-expand,0)*.4%) minmax(0,1fr) calc(23% - var(--land-expand,0)*.4%)}.business-dialog{max-height:94dvh}.business-dialog .modal-inner{padding:6px 9px}.business-center{gap:6px}.biz-overview{padding:4px 6px;font-size:10px}.biz-overview strong{font-size:12px}.biz-tabs button,.biz-zone button{min-height:26px;font-size:10px;padding:3px}.biz-card{padding:6px}.biz-item-icon{width:28px;height:28px}.biz-order-meta{padding:4px 0}.biz-card>button{min-height:27px}.biz-tip{font-size:10px;padding:4px}.biz-land-art{min-height:66px}.biz-auto-icon{width:34px;height:34px;font-size:24px}.auto-card{grid-template-columns:34px minmax(0,1fr)}}
+@media(max-width:620px) and (orientation:portrait){.farm-layout{grid-template-columns:23% minmax(0,1fr) 23%}.business-dialog .modal-inner{padding:8px}.biz-order-grid,.biz-auto-grid,.biz-market-grid{grid-template-columns:1fr}.biz-tabs button{font-size:10px;padding:5px 1px}}
+@media(prefers-reduced-motion:reduce){.farm-scene.weather-rain .field::after{animation:none}}
+
+.biz-weather-note{margin:0;font-size:11px;color:#6c5c38;line-height:1.4}
+#automation-status{position:absolute;right:2%;top:2%;z-index:7;display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:58%;pointer-events:none}
+#automation-status span{background:#e4edc2d9;border:1px solid #83965a;color:#3b5d2d;border-radius:8px;padding:3px 5px;font-size:9px;font-weight:700}
+@media(max-width:850px) and (orientation:landscape){#automation-status{top:12%;max-width:100%}#automation-status span{font-size:7px;padding:1px 3px}}

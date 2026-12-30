@@ -1,0 +1,66 @@
+/* Original V4 world-map style, scoped so farm and dialogs remain unaffected. */
+.farm-world,.farm-world *{box-sizing:border-box}
+.farm-world{color:#f7f1d8;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:100vh;min-height:100dvh;height:100vh;height:100dvh;max-height:100dvh;background:radial-gradient(ellipse at 30% 0,#335e58 0,#214a48 65%,#15393b 100%);font-family:"Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden;padding:12px 14px max(12px,env(safe-area-inset-bottom));gap:10px;border-radius:0}
+.farm-world button{font:inherit;cursor:pointer;touch-action:manipulation;font-weight:700;letter-spacing:.02em;line-height:1.25}
+.farm-world button:focus-visible,.farm-world .fw-viewport:focus-visible{outline:3px solid #ffed9a;outline-offset:3px}
+.farm-world .fw-header{display:flex;align-items:center;gap:20px;position:relative;min-width:0;background:linear-gradient(125deg,#174e58,#20606a);padding:12px 18px;border:1px solid #6caaab;box-shadow:inset 0 1px 0 #ffffff30,0 5px 12px #091f2550;border-radius:12px}
+.farm-world .fw-back,.farm-world .fw-research{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #76b4b5;border-radius:9px;background:linear-gradient(#40808a,#236270);box-shadow:0 3px 0 #0c3c47,inset 0 1px #ffffff40;color:#fff8da;padding:9px 12px;white-space:nowrap}
+.farm-world .fw-back span{font-size:25px;line-height:.9}
+.farm-world .fw-title{flex:1;min-width:0}
+.farm-world .fw-title h1{font-size:clamp(20px,2.2vw,33px);margin:1px 0 0;color:#fff0c1;text-shadow:0 2px 1px #132f35;letter-spacing:.07em;font-weight:900;white-space:nowrap}
+.farm-world .fw-kicker{font-size:10px;letter-spacing:.24em;color:#b3e0d9}
+.farm-world .fw-progress{width:160px;display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center;color:#c1e5d9;font-size:12px;font-weight:700;flex-shrink:0}
+.farm-world .fw-progress strong{color:#ffe4a0;font-size:16px}
+.farm-world .fw-progress i{display:block;height:9px;border-radius:9px;overflow:hidden;background:#123d45;grid-column:1/-1;border:1px solid #598e8d}
+.farm-world .fw-progress em{display:block;height:100%;background:linear-gradient(90deg,#a5de7f,#f5d778);border-radius:9px}
+.farm-world .fw-research{background:linear-gradient(#ebcc80,#bd8e43);color:#503719;border-color:#ffe4a0}
+.farm-world .fw-research-emblem{font-size:22px;color:#fff8b4;text-shadow:1px 2px #876039}
+.farm-world .fw-research strong{display:inline-block;color:#fff2ae;background:#805b2e;border-radius:10px;padding:3px 9px;margin-left:3px}
+.farm-world .fw-viewport{position:relative;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;background:#6b9a52;border:3px solid #e1ce8c;border-radius:13px;box-shadow:0 5px 15px #071f25aa,inset 0 0 20px #123c2f80;cursor:grab;scrollbar-width:thin;scrollbar-color:#deb976 #63834e}
+.farm-world .fw-viewport.fw-dragging{cursor:grabbing;user-select:none}
+.farm-world .fw-map{position:relative;flex:0 0 auto;min-width:100%;width:max(100%,1000px);aspect-ratio:1480/760;min-height:100%;background:#81b65b;overflow:hidden;isolation:isolate}
+.farm-world .fw-art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.farm-world .fw-region{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);pointer-events:none;display:flex;gap:6px;align-items:center;padding:5px 9px;line-height:1.1;border:1px solid #76683f;border-radius:7px;color:#3f4d32;background:linear-gradient(105deg,#fff2c9,var(--r));box-shadow:0 2px 0 #5e724d7f,inset 0 1px #ffffffe0;white-space:nowrap}
+.farm-world .fw-region b{font-size:clamp(13px,1.3vw,19px);font-weight:900;text-shadow:0 1px #fffbe4}
+.farm-world .fw-region small{font-size:9px;font-weight:800;letter-spacing:.06em;opacity:.75;border-left:1px solid #8e916788;padding-left:6px}
+.farm-world .fw-level{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(48px,4.4vw,66px);height:clamp(42px,4.2vw,62px);padding:0;border:0;box-shadow:none;background:none;appearance:none;display:grid;place-items:center;z-index:2}
+.farm-world .fw-marker{width:93%;height:67%;border:2px solid #d3f3ff;border-radius:50%;background:linear-gradient(#a8dcf3 0%,#6cc4e6 42%,#398fb9 80%,#297899 100%);box-shadow:0 5px 0 #28637e,0 8px 9px #34533b88,inset 0 2px #ffffffb5,inset 0 -3px #0b5f8744;display:flex;align-items:center;justify-content:center;position:relative;color:#fff;transition:transform .12s;gap:3px;text-shadow:0 2px #286584}
+.farm-world .fw-marker b{font-size:clamp(14px,1.6vw,24px);font-weight:900;z-index:2}
+.farm-world .fw-marker-glass{position:absolute;top:10%;left:15%;width:52%;height:20%;border-radius:50%;background:#ffffff91;pointer-events:none}
+.farm-world .fw-level.fw-locked .fw-marker{color:#e0ebe0;background:linear-gradient(#a4b6ae,#718e88 55%,#506d66);border-color:#c9d6c1;box-shadow:0 5px 0 #4a6257,0 7px 8px #34533b66,inset 0 2px #ffffff60;text-shadow:0 1px #526963}
+.farm-world .fw-level.fw-cleared .fw-marker{background:linear-gradient(#fce39b,#e4b54d 60%,#b98835);border-color:#fff1b2;color:#593a20;box-shadow:0 5px 0 #98662a,0 7px 7px #3f5c4066,inset 0 2px #ffffff9f;text-shadow:0 1px #fff1aa}
+.farm-world .fw-lock{width:13px;height:15px;opacity:.92}
+.farm-world .fw-medal{position:absolute;top:-20px;color:#fff09a;font-size:25px;line-height:1;text-shadow:1px 2px #9a5e2b,-1px -1px #bf8c4c;filter:drop-shadow(0 1px 1px #644621)}
+.farm-world .fw-selected{z-index:4}
+.farm-world .fw-selected .fw-marker{outline:3px solid #fffcce;outline-offset:4px;transform:none;filter:saturate(1.2)}
+.farm-world .fw-level:hover:not(.fw-selected) .fw-marker{filter:brightness(1.12);transform:none}
+.farm-world .fw-level:active .fw-marker{transform:scale(.94)}
+.farm-world .fw-current-tag{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);background:#fff0b5;color:#765123;border:1px solid #b2773c;border-radius:5px;padding:2px 6px;font-size:11px;white-space:nowrap;box-shadow:0 2px 1px #55734680}
+.farm-world .fw-footer{background:linear-gradient(#f5e7b6,#eed39b);border:1px solid #fae7bc;border-radius:11px;box-shadow:inset 0 1px 0 #fff8d8,0 4px 0 #0d4145;display:flex;align-items:center;gap:13px;padding:10px 14px;color:#4b5739;min-width:0}
+.farm-world .fw-detail{flex:1;display:flex;gap:10px;align-items:center;min-width:0}
+.farm-world .fw-detail-number{flex:0 0 45px;height:45px;border:2px solid #e8d796;background:linear-gradient(#406d67,#265f66);border-radius:10px;color:#fdf3bf;font-weight:900;display:grid;place-items:center;font-size:24px;box-shadow:0 3px 0 #8d8154}
+.farm-world .fw-detail h2{font-size:18px;color:#4a4b31;margin:0 0 4px;line-height:1.14}
+.farm-world .fw-detail h2 small{display:inline-block;font-size:11px;line-height:1.1;border-radius:4px;vertical-align:2px;padding:3px 5px;background:#d1dbaf;color:#4b7340}
+.farm-world .fw-detail h2 .locked{background:#c0c8b7;color:#5f7568}
+.farm-world .fw-detail h2 .done{background:#f0c66f;color:#825519}
+.farm-world .fw-detail p{font-size:clamp(11px,1vw,14px);line-height:1.25;margin:0 0 2px;color:#5f6045;font-weight:600}
+.farm-world .fw-detail-hint{font-size:11px;color:#887044}
+.farm-world .fw-legend{display:flex;flex-wrap:wrap;gap:5px 9px;justify-content:flex-end;font-size:11px;white-space:nowrap;color:#5b6748;max-width:210px}
+.farm-world .fw-legend span{display:inline-flex;gap:5px;align-items:center}
+.farm-world .fw-key{display:inline-block;width:12px;height:10px;border-radius:50%;border:1px solid #fff7d5;box-shadow:0 1px 1px #776b4a}
+.farm-world .fw-key.done{background:#dcad45}.farm-world .fw-key.open{background:#53b3d5}.farm-world .fw-key.locked{background:#8b9e91}
+.farm-world .fw-actions{display:flex;gap:9px;flex-shrink:0}
+.farm-world .fw-enter,.farm-world .fw-free{padding:13px 17px;border-radius:8px;white-space:nowrap;border:1px solid #86c0b7;color:#fff7c9;background:linear-gradient(#478e72,#2c715b);box-shadow:0 3px 0 #24644d,inset 0 1px 0 #ffffff6b}
+.farm-world .fw-free{background:linear-gradient(#f5da94,#d4ad5c);box-shadow:0 3px 0 #b18740,inset 0 1px #fff7d6;border-color:#b99452;color:#674921}
+.farm-world .fw-enter:disabled{cursor:not-allowed;filter:saturate(.15);opacity:.7;box-shadow:none}
+@media (min-aspect-ratio: 148/76) and (min-width:1001px){.farm-world .fw-map{aspect-ratio:auto;height:100%;min-width:100%;width:auto;flex:1}.farm-world .fw-art{object-fit:fill}.farm-world .fw-map{aspect-ratio:1480/760}}
+@media(min-height:780px) and (min-width:1001px){.farm-world .fw-map{width:100%;min-height:0;height:auto;align-self:center}.farm-world .fw-viewport{justify-content:center}}
+@media(max-width:1050px), (max-height:570px){.farm-world{padding:7px 8px;gap:6px}.farm-world .fw-header{padding:7px 10px;gap:10px}.farm-world .fw-title h1{font-size:20px}.farm-world .fw-kicker{font-size:8px}.farm-world .fw-progress{width:110px;font-size:10px}.farm-world .fw-progress strong{font-size:14px}.farm-world .fw-back,.farm-world .fw-research{min-height:36px;padding:6px 9px;font-size:12px}.farm-world .fw-research-emblem{font-size:17px}.farm-world .fw-footer{padding:7px 10px;gap:10px}.farm-world .fw-detail-number{height:36px;flex-basis:36px;font-size:20px}.farm-world .fw-detail h2{font-size:15px;margin-bottom:2px}.farm-world .fw-detail-hint{font-size:10px}.farm-world .fw-enter,.farm-world .fw-free{padding:10px 12px;font-size:12px}.farm-world .fw-legend{display:none}.farm-world .fw-map{width:max(100%,1000px);min-height:0;height:auto;aspect-ratio:1480/760;align-self:flex-start}.farm-world .fw-region b{font-size:14px}.farm-world .fw-region small{font-size:9px}.farm-world .fw-level{width:49px;height:44px}.farm-world .fw-marker b{font-size:16px}}
+@media(max-width:600px) and (orientation:portrait){.farm-world{padding:7px;gap:7px}.farm-world .fw-header{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:8px}.farm-world .fw-title{min-width:0}.farm-world .fw-title h1{font-size:15px;white-space:normal;letter-spacing:0}.farm-world .fw-kicker{font-size:7px;letter-spacing:.06em}.farm-world .fw-back{font-size:11px;min-width:0;padding:7px;white-space:nowrap}.farm-world .fw-back span{font-size:19px}.farm-world .fw-research{font-size:11px;gap:3px;padding:6px}.farm-world .fw-research strong{font-size:11px;padding:2px 5px}.farm-world .fw-research-emblem{font-size:15px}.farm-world .fw-progress{grid-column:1/-1;display:flex;width:100%;gap:8px}.farm-world .fw-progress i{flex:1}.farm-world .fw-footer{flex-direction:column;align-items:stretch;padding:9px}.farm-world .fw-detail{min-height:64px}.farm-world .fw-detail h2{font-size:16px}.farm-world .fw-detail p{font-size:12px}.farm-world .fw-actions{display:grid;grid-template-columns:1fr 1fr}.farm-world .fw-enter,.farm-world .fw-free{padding:11px;font-size:13px}.farm-world .fw-map{width:1020px;min-width:1020px}.farm-world .fw-viewport{border-width:2px}.farm-world .fw-level{width:50px;height:47px}.farm-world .fw-marker b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.farm-world .fw-marker{transition:none}}
+@media(min-width:1051px) and (min-height:571px){.farm-world .fw-map{align-self:stretch;flex:auto;width:100%;height:100%;min-height:0;min-width:0;aspect-ratio:auto}.farm-world .fw-art{width:100%;height:100%}}
+.farm-world .fw-medal{font-size:18px;top:-21px;letter-spacing:-2px;white-space:nowrap}.farm-world .fw-medal[data-stars="1"]{color:#dce2d1;text-shadow:1px 2px #7d8a81,-1px -1px #6d897b}.farm-world .fw-medal[data-stars="2"]{color:#f5e8b7}.farm-world .fw-medal[data-stars="3"]{color:#fff09a}
+/* Preserve the absolute node anchor under generic button hover/press/focus styles. */
+.farm-world .fw-level:is(:hover,:active,:focus,:focus-visible){transform:translate(-50%,-50%);background:none;box-shadow:none;border:0;outline:none;transition:none}
+.farm-world .fw-level:focus-visible .fw-marker{outline:3px solid #fffcce;outline-offset:4px}
+.farm-world .fw-level{border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:none}
