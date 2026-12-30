@@ -11,10 +11,20 @@
 | 平台 | 文件 | 使用方式 |
 | --- | --- | --- |
 | Windows | SunnyFarm-v1.4-Windows.zip | 解压后双击 EXE。升级前先彻底退出旧版托盘服务。 |
-| Android | [V1.3 APK（暂保留）](https://github.com/BigRiver-Teacher/Sunny-Farm/releases/tag/v1.3.0) | V1.4 安卓原签名待恢复，暂未提供覆盖升级包；请勿卸载旧版。 |
+| Android | SunnyFarm-v1.4-Android-Standalone.apk | **并存安装，不是覆盖升级。务必先导出 V1.3 存档，安装 V1.4 后导入。不要先卸载旧版。** |
 | iPad / 网页 | SunnyFarm-v1.4-Web.zip | 解压，通过本地 HTTP 服务或支持本地网页的应用打开 `dist/index.html`；不是 IPA 安装包。 |
 
-升级前建议进入「设置 → 存档与跨设备游玩」导出 JSON 备份。V1.3 用户也可在旧版的存档管理中导出备份，再在新设备导入。导入需确认，旧档自动保留备份。Windows 原有存档目录与本地端口保持不变。
+> **Android V1.3 → V1.4 迁移必读**
+>
+> 本次安卓版本使用独立应用标识，可与旧版并存，不会自动继承旧应用数据。**不要直接覆盖安装或先卸载旧版。**
+>
+> 1. 打开 V1.3，在「存档」中导出 JSON 存档，保存在手机可访问的文件夹。
+> 2. 安装 V1.4 并存版，打开「设置 → 存档与跨设备游玩 → 导入存档」，选择刚才的 JSON 并确认。
+> 3. 查看金币、库存、关卡和建筑进度，确认全部恢复。确认无误后再自行决定是否保留旧版；建议保留备份。
+>
+> V1.4 及后续 Android 版本将沿用新的应用标识与签名。V1.3 原安装和数据不动，旧 APK 仍可在 [V1.3.0 Release](https://github.com/BigRiver-Teacher/Sunny-Farm/releases/tag/v1.3.0) 下载。
+
+Windows / Web 更新前也建议导出 JSON，以便迁移或恢复。导入需确认，旧档自动保留备份。Windows 原有存档目录与本地端口保持不变。
 
 游戏无需注册账号，也不会上传存档或昵称。正常游玩可离线；手动检查更新只查询公开 GitHub 发行信息。
 
